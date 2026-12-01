@@ -20,6 +20,7 @@ from werkzeug.exceptions import RequestEntityTooLarge
 from werkzeug.security import check_password_hash, generate_password_hash
 
 from database import db as dbm
+from digital_signature.routes import register_signature_routes
 from uploads import CATEGORIES, UploadError, _magic_ok, sanitize_filename, validate_upload
 from vault_crypto import ALGORITHMS, DecryptionError, Envelope, decrypt_bytes, encrypt_bytes
 
@@ -840,6 +841,10 @@ def create_app(test_config: dict | None = None) -> Flask:
         return jsonify({"success": True, "filename": sf["original_filename"],
                         "mime": sf["mime_type"], "size": len(plaintext),
                         "message": "File decrypted successfully in memory."})
+
+    # ═══════════════════ ASSIGNMENT 3: DIGITAL SIGNATURE ═══════════════════
+    register_signature_routes(app, get_db, login_required, owned_file_or_404,
+                              _load_private_key, _rsa_decrypt, _sharing_decrypt)
 
     return app
 
