@@ -124,6 +124,7 @@
             <textarea name="encrypted_key" class="form-control form-control-sm" rows="2" placeholder="Paste the base64 key you received…" required style="font-family:monospace;font-size:.75rem"></textarea>
           </div>
           <button type="submit" class="btn btn-sm btn-primary-hv"><i class="bi bi-download me-1"></i>Decrypt &amp; Download</button>
+          {% if sf.mime_type == 'application/pdf' %}<button type="submit" formaction="/signature/verify-shared/{{ sf.id }}" class="btn btn-sm btn-outline-hv"><i class="bi bi-patch-check me-1"></i>Verify signature</button>{% endif %}
         </form>
       </div>
       {% endfor %}
