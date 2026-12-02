@@ -6,15 +6,9 @@
 pip install -r requirements.txt          # tambahan baru: pypdf
 ```
 
-File `.env` di folder `Assignment3`:
-
-```text
-SECRET_KEY=<hasil: python -c "import secrets;print(secrets.token_hex(32))">
-SESSION_COOKIE_SECURE=0
+```bash
+copy .env.example .env
 ```
-
-`SESSION_COOKIE_SECURE=0` hanya untuk HTTP lokal. Jika sudah punya `.env`, pakai `SECRET_KEY` yang lama:
-data pribadi dan private key sharing dienkripsi dengan turunannya.
 
 ```bash
 python app.py                            # http://127.0.0.1:5000
